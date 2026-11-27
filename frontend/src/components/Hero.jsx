@@ -37,14 +37,11 @@ const Hero = () => {
   const skills = [{ name: 'MERN Stack' }, { name: 'UI/UX Design' }, { name: 'Graphic Design' }];
 
   return (
-    /*
-      KEY CHANGE: `h-[100svh]` (small viewport height) instead of `min-h-screen`.
-      - `svh` = the smallest viewport height (URL bar visible), so the hero always
-        fits the screen even when mobile browser chrome is showing.
-      - `h-screen` first as a fallback for browsers that don't support svh.
-      - `overflow-hidden` guarantees no accidental scroll.
+    /* 
+      Using `100dvh` (Dynamic Viewport Height) ensures the section exactly matches the 
+      visible screen height on mobile, even when address bars are showing/hiding.
     */
-    <section className="relative h-screen w-full overflow-hidden bg-slate-950 text-white [height:100svh]">
+    <section className="relative h-[100dvh] w-full overflow-hidden bg-slate-950 text-white">
       {/* ---------- Background image + black overlay ---------- */}
       <div className="absolute inset-0">
         <div
@@ -64,33 +61,23 @@ const Hero = () => {
       <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
 
       {/* ---------- Foreground content ---------- */}
-      {/*
-        `h-full` + `flex-col justify-between` = the inner container fills
-        the viewport and pins the top row to the top, bottom block to the bottom.
-        `shrink-0` on both rows prevents flex from squashing content on short screens.
+      {/* 
+        Changed to `justify-end` on mobile so everything anchors cleanly to the bottom,
+        and `sm:justify-between` on desktop to restore the top location tag.
       */}
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 pb-4 pt-14 sm:px-8 sm:pb-10 sm:pt-20 lg:px-10 lg:pb-12 lg:pt-24">
-        {/* Top row: location tag (desktop) + portrait trigger (mobile) */}
-        <div className="flex shrink-0 items-start justify-end gap-4">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-5 pb-6 pt-20 sm:justify-between sm:px-8 sm:pb-12 sm:pt-24 lg:px-10 lg:pb-16 lg:pt-32">
+        
+        {/* Top row: location tag (desktop only now) */}
+        <div className="hidden shrink-0 items-start justify-end gap-4 sm:flex">
           <div className="hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-slate-400 lg:flex">
             <span className="h-2 w-2 bg-orange-500" />
             Rivers · Nigeria · WAT
           </div>
-
-          {/* Mobile-only portrait trigger, kept out of the bottom stack */}
-          <button
-            type="button"
-            onClick={() => setShowImage(true)}
-            aria-label="View portrait"
-            className="inline-flex items-center gap-1.5 rounded-[3px] border border-slate-700/80 bg-black/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-200 backdrop-blur-sm transition-colors hover:border-orange-500 hover:text-orange-400 lg:hidden"
-          >
-            Portrait
-            <FiArrowRight className="h-3.5 w-3.5" />
-          </button>
         </div>
 
-        {/* Bottom content — anchored bottom-left on every screen size */}
-        <div className="flex shrink-0 items-end justify-between gap-6 sm:gap-10">
+        {/* Bottom content — anchored bottom-left */}
+        <div className="flex w-full shrink-0 flex-col justify-end sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+          
           {/* Left text block */}
           <div className="flex w-full max-w-2xl flex-col">
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-orange-500 sm:mb-4 sm:text-xs">
@@ -110,12 +97,12 @@ const Hero = () => {
               into something people can actually use and connect with.
             </p>
 
-            {/* Short intro — mobile only, fits in the viewport */}
+            {/* Short intro — mobile only */}
             <p className="mt-3 max-w-[18rem] text-[13px] font-light leading-relaxed text-slate-300 sm:hidden">
               I build fast, clean websites and digital products that solve real problems.
             </p>
 
-            {/* Skills — hidden on mobile to keep the bottom clean */}
+            {/* Skills — hidden on mobile */}
             <div className="mt-5 hidden flex-wrap gap-2 sm:mt-6 sm:flex">
               {skills.map((skill) => (
                 <span
@@ -127,9 +114,15 @@ const Hero = () => {
               ))}
             </div>
 
-            {/* Socials: order-7 mobile, order-8 sm+ */}
-            <div className="order-7 mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 sm:order-8 sm:mt-8">
-              <div className="flex items-center gap-1">
+            {/* 
+              Socials & Mobile Portrait Button Row
+              - Mobile: Portrait button is here, aligned to the right.
+              - Desktop: Portrait button is hidden, desktop button on the far right is used.
+            */}
+            <div className="order-7 mt-6 flex items-center justify-between sm:order-8 sm:mt-8 sm:justify-start sm:gap-x-4 sm:gap-y-3">
+              
+              {/* Socials */}
+              <div className="flex items-center gap-1 sm:gap-1">
                 {socialPlatforms.map((platform) => (
                   <a
                     key={platform.name}
@@ -145,9 +138,19 @@ const Hero = () => {
                 ))}
               </div>
 
-              <span className="hidden h-4 w-px bg-slate-800 sm:block" />
+              {/* Mobile-only Portrait Button */}
+              <button
+                type="button"
+                onClick={() => setShowImage(true)}
+                aria-label="View portrait"
+                className="inline-flex items-center gap-1.5 rounded-[3px] border border-slate-700/80 bg-black/40 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-200 backdrop-blur-sm transition-colors hover:border-orange-500 hover:text-orange-400 lg:hidden"
+              >
+                Portrait
+                <FiArrowRight className="h-3.5 w-3.5" />
+              </button>
 
-              {/* Email + location hidden on mobile */}
+              {/* Desktop dividers and text links */}
+              <span className="hidden h-4 w-px bg-slate-800 sm:block" />
               <a
                 href="mailto:njokusamuel2005@gmail.com"
                 className="hidden items-center gap-2 text-xs text-slate-400 transition-colors hover:text-orange-400 sm:inline-flex sm:text-sm"
@@ -155,27 +158,25 @@ const Hero = () => {
                 <HiOutlineMail className="h-4 w-4" />
                 njokusamuel2005@gmail.com
               </a>
-
               <span className="hidden h-4 w-px bg-slate-800 lg:block" />
-
               <span className="hidden items-center gap-2 text-xs text-slate-400 sm:inline-flex sm:text-sm">
                 <HiOutlineLocationMarker className="h-4 w-4" />
                 Rivers, Nigeria
               </span>
             </div>
 
-            {/* CTAs: order-8 mobile (very bottom), order-7 sm+ (above socials) */}
-            <div className="order-8 mt-4 flex flex-col gap-2.5 sm:order-7 sm:mt-8 sm:flex-row sm:gap-3">
+            {/* CTAs */}
+            <div className="order-8 mt-5 flex flex-col gap-2.5 sm:order-7 sm:mt-8 sm:flex-row sm:gap-3">
               <a
                 href="#contact"
-                className="group inline-flex items-center justify-center gap-2 rounded-[3px] bg-orange-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-orange-400 active:bg-orange-600 sm:py-3"
+                className="group inline-flex items-center justify-center gap-2 rounded-[3px] bg-orange-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-orange-400 active:bg-orange-600 sm:py-3"
               >
                 Start a Project
                 <FiArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
               <a
                 href="#work"
-                className="group inline-flex items-center justify-center gap-2 rounded-[3px] border border-slate-700 bg-black/40 px-6 py-3 text-sm font-medium text-slate-200 backdrop-blur-sm transition-colors duration-200 hover:border-orange-500/60 hover:text-white sm:py-3"
+                className="group inline-flex items-center justify-center gap-2 rounded-[3px] border border-slate-700 bg-black/40 px-6 py-3.5 text-sm font-medium text-slate-200 backdrop-blur-sm transition-colors duration-200 hover:border-orange-500/60 hover:text-white sm:py-3"
               >
                 View Portfolio
                 <FiArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
