@@ -56,11 +56,11 @@ const About = () => {
       <div className="absolute inset-x-0 top-0 h-px bg-orange-500/40" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* Header — compact on mobile */}
+        {/* Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-16">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-[3px] border border-slate-800 bg-slate-900 px-3 py-1.5 sm:mb-6">
-            <span className="h-2 w-2 bg-orange-500" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
+          <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-[3px] border border-slate-800 bg-slate-900 px-3 py-1.5 sm:mb-6">
+            <span className="h-2 w-2 shrink-0 bg-orange-500" />
+            <span className="truncate text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
               Professional Journey
             </span>
           </div>
@@ -71,7 +71,6 @@ const About = () => {
 
           <div className="mx-auto mt-5 h-px w-12 bg-orange-500 sm:mt-6 sm:w-16" />
 
-          {/* Subtitle — tablet/desktop only */}
           <p className="mx-auto mt-8 hidden max-w-2xl text-base font-light leading-relaxed text-slate-400 sm:block sm:text-lg">
             I build things for the web, and I care a lot about how they look and feel.
           </p>
@@ -82,14 +81,14 @@ const About = () => {
           <div className="mb-10 grid gap-6 sm:mb-16 sm:gap-8 lg:grid-cols-3">
             {/* Left column */}
             <div className="space-y-6 sm:space-y-8 lg:col-span-2">
-              {/* Professional Narrative — trimmed on mobile */}
-              <div className="rounded-[3px] border border-slate-800 bg-slate-900 p-6 sm:p-8 lg:p-10">
+              {/* Professional Narrative */}
+              <div className="rounded-[3px] border border-slate-800 bg-slate-900 p-5 sm:p-8 lg:p-10">
                 <div className="mb-5 flex items-center gap-3 sm:mb-8 sm:gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 sm:h-12 sm:w-12">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 sm:h-12 sm:w-12">
                     <FiBriefcase className="h-5 w-5 text-orange-500 sm:h-6 sm:w-6" />
                   </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-white sm:text-xl lg:text-2xl">
+                  <div className="min-w-0">
+                    <h3 className="break-words text-lg font-semibold text-white sm:text-xl lg:text-2xl">
                       Professional Narrative
                     </h3>
                     <p className="mt-0.5 hidden text-sm text-slate-400 sm:block">
@@ -99,7 +98,7 @@ const About = () => {
                 </div>
 
                 <div className="space-y-4 border-l-2 border-orange-500 pl-4 sm:space-y-6 sm:pl-6">
-                  <p className="text-sm font-light leading-relaxed text-slate-300 sm:text-base lg:text-lg">
+                  <p className="break-words text-sm font-light leading-relaxed text-slate-300 sm:text-base lg:text-lg">
                     I&apos;m a{' '}
                     <span className="font-medium text-white">Full Stack Developer</span> and{' '}
                     <span className="font-medium text-white">Digital Creative</span>. I
@@ -107,8 +106,7 @@ const About = () => {
                     so I usually end up doing both.
                   </p>
 
-                  {/* Second paragraph — tablet/desktop only */}
-                  <p className="hidden text-base font-light leading-relaxed text-slate-300 sm:block sm:text-lg">
+                  <p className="hidden break-words text-base font-light leading-relaxed text-slate-300 sm:block sm:text-lg">
                     I&apos;ve worked at{' '}
                     <span className="font-medium text-orange-400">FlamezTech</span> and
                     alongside other creatives and small businesses. That work taught me how
@@ -118,19 +116,20 @@ const About = () => {
                 </div>
               </div>
 
-              {/* Focus Areas — 2-col compact cards on mobile (no descriptions) */}
+              {/* Focus Areas */}
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {focusAreas.map((area) => (
                   <div
                     key={area.title}
-                    className="group rounded-[3px] border border-slate-800 bg-slate-900 p-4 transition-colors duration-200 hover:border-orange-500/60 sm:p-5"
+                    className="group rounded-[3px] border border-slate-800 bg-slate-900 p-3.5 transition-colors duration-200 hover:border-orange-500/60 sm:p-5"
                   >
-                    <div className="flex items-start gap-3 sm:gap-4">
-                      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 text-orange-500 sm:h-10 sm:w-10">
+                    <div className="flex items-start gap-2.5 sm:gap-4">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 text-orange-500 sm:h-10 sm:w-10">
                         {area.icon}
                       </div>
-                      <div>
-                        <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white sm:text-sm sm:tracking-[0.14em]">
+                      {/* min-w-0 is crucial here so the flex child can shrink */}
+                      <div className="min-w-0 flex-1">
+                        <h4 className="break-words text-[11px] font-semibold uppercase leading-tight tracking-[0.08em] text-white sm:text-sm sm:tracking-[0.14em]">
                           {area.title}
                         </h4>
                         <p className="mt-1.5 hidden text-sm font-light leading-relaxed text-slate-400 sm:block">
@@ -145,13 +144,13 @@ const About = () => {
 
             {/* Right column */}
             <div className="space-y-6 sm:space-y-8">
-              {/* Core Disciplines — compact on mobile */}
+              {/* Core Disciplines */}
               <div className="rounded-[3px] border border-slate-800 bg-slate-900 p-5 sm:p-6">
                 <div className="mb-4 flex items-center gap-3 sm:mb-6">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 sm:h-10 sm:w-10">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 sm:h-10 sm:w-10">
                     <FiTarget className="h-4 w-4 text-orange-500 sm:h-5 sm:w-5" />
                   </div>
-                  <h3 className="text-base font-semibold text-white sm:text-lg">
+                  <h3 className="min-w-0 break-words text-base font-semibold text-white sm:text-lg">
                     Core Disciplines
                   </h3>
                 </div>
@@ -163,11 +162,11 @@ const About = () => {
                       className="group rounded-[3px] border border-slate-800 bg-slate-950 p-3 transition-colors duration-200 hover:border-orange-500/60 sm:p-4"
                     >
                       <div className="flex items-center gap-3 sm:items-start sm:gap-4">
-                        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-900 text-orange-500 sm:h-11 sm:w-11">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-900 text-orange-500 sm:h-11 sm:w-11">
                           {spec.icon}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-[13px] font-semibold text-white sm:mb-1 sm:text-sm">
+                          <h4 className="break-words text-[13px] font-semibold leading-tight text-white sm:mb-1 sm:text-sm">
                             {spec.title}
                           </h4>
                           <p className="mt-0.5 hidden text-xs font-light leading-relaxed text-slate-400 sm:block">
@@ -180,14 +179,14 @@ const About = () => {
                 </div>
               </div>
 
-              {/* Resume Actions — compact on mobile */}
+              {/* Resume Actions */}
               <div className="rounded-[3px] border border-slate-800 bg-slate-900 p-5 sm:p-6">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 sm:h-10 sm:w-10">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 sm:h-10 sm:w-10">
                     <FiTrendingUp className="h-4 w-4 text-orange-500 sm:h-5 sm:w-5" />
                   </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-white sm:text-lg">
+                  <div className="min-w-0">
+                    <h3 className="break-words text-base font-semibold text-white sm:text-lg">
                       Career Documentation
                     </h3>
                     <p className="mt-0.5 hidden text-sm font-light text-slate-400 sm:block">
@@ -199,31 +198,31 @@ const About = () => {
                 <div className="space-y-2.5 sm:space-y-3">
                   <button
                     onClick={handleDownloadResume}
-                    className="flex w-full items-center justify-center rounded-[3px] bg-orange-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-orange-400 active:bg-orange-600 sm:py-3"
+                    className="flex w-full items-center justify-center rounded-[3px] bg-orange-500 px-3 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-orange-400 active:bg-orange-600 sm:px-4 sm:py-3"
                   >
-                    <FiDownload className="mr-2 h-4 w-4 sm:mr-3" />
-                    Download CV (PDF)
+                    <FiDownload className="mr-2 h-4 w-4 shrink-0 sm:mr-3" />
+                    <span className="truncate">Download CV (PDF)</span>
                   </button>
 
                   <button
                     onClick={handleViewResume}
-                    className="group flex w-full items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-orange-500/60 hover:text-white sm:py-3"
+                    className="group flex w-full items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 px-3 py-2.5 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-orange-500/60 hover:text-white sm:px-4 sm:py-3"
                   >
-                    <FiEye className="mr-2 h-4 w-4 sm:mr-3" />
-                    Preview Document
-                    <FiArrowRight className="ml-2 hidden h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block" />
+                    <FiEye className="mr-2 h-4 w-4 shrink-0 sm:mr-3" />
+                    <span className="truncate">Preview Document</span>
+                    <FiArrowRight className="ml-2 hidden h-4 w-4 shrink-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block" />
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Dual Perspective — hidden on mobile, shown from md up */}
+          {/* Dual Perspective — hidden on mobile */}
           <div className="hidden gap-8 md:grid lg:grid-cols-2">
             {/* Technical */}
             <div className="rounded-[3px] border border-slate-800 bg-slate-900 p-8 transition-colors duration-200 hover:border-orange-500/60">
               <div className="mb-6 flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950">
                   <FiCode className="h-6 w-6 text-orange-500" />
                 </div>
                 <div>
@@ -256,7 +255,7 @@ const About = () => {
             {/* Creative */}
             <div className="rounded-[3px] border border-slate-800 bg-slate-900 p-8 transition-colors duration-200 hover:border-orange-500/60">
               <div className="mb-6 flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950">
                   <FiPenTool className="h-6 w-6 text-orange-500" />
                 </div>
                 <div>
