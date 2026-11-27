@@ -1,180 +1,172 @@
-import React from 'react'
-import { FiPhone, FiMail, FiMapPin, FiSend, FiArrowRight, FiMessageSquare, FiCalendar } from 'react-icons/fi'
+import React from 'react';
+import {
+  FiPhone,
+  FiMail,
+  FiMapPin,
+  FiSend,
+  FiArrowRight,
+  FiMessageSquare,
+  FiCalendar,
+} from 'react-icons/fi';
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-gradient-to-b from-white to-slate-50/30 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 opacity-[0.02]">
-        <div className="absolute top-1/4 left-10 w-96 h-96 rounded-full bg-gradient-to-r from-amber-400 to-indigo-400 blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-10 w-96 h-96 rounded-full bg-gradient-to-l from-indigo-400 to-amber-400 blur-3xl"></div>
-      </div>
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-slate-950 py-16 text-white sm:py-20 lg:py-28"
+    >
+      {/* Single hairline top accent */}
+      <div className="absolute inset-x-0 top-0 h-px bg-orange-500/40" />
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        {/* Header Section */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100/80 backdrop-blur-sm rounded-full border border-slate-200/50 mb-6">
-            <FiMessageSquare className="w-3 h-3 text-slate-600" />
-            <span className="text-xs font-medium text-slate-600 tracking-wide">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        {/* Header */}
+        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-16">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-[3px] border border-slate-800 bg-slate-900 px-3 py-1.5 sm:mb-6">
+            <FiMessageSquare className="h-3 w-3 text-orange-500" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
               Get In Touch
             </span>
           </div>
-          
-          <h1 className="text-4xl lg:text-5xl font-light text-slate-900 mb-6 font-serif">
-            Let's <span className="font-semibold">Connect</span>
-          </h1>
-          
-          <div className="relative mb-8">
-            <div className="w-32 h-0.5 bg-gradient-to-r from-amber-400/50 via-indigo-400/50 to-transparent mx-auto"></div>
-            <div className="w-32 h-0.5 bg-gradient-to-l from-amber-400/50 via-indigo-400/50 to-transparent mx-auto mt-1"></div>
-          </div>
-          
-          <p className="text-lg text-slate-600 leading-relaxed font-light max-w-2xl mx-auto">
-            Ready to bring your vision to life? Let's collaborate on creating something meaningful together
+
+          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Let&apos;s <span className="text-orange-500">Connect</span>
+          </h2>
+
+          <div className="mx-auto mt-5 h-px w-12 bg-orange-500 sm:mt-6 sm:w-16" />
+
+          {/* Subtitle: tablet and desktop only */}
+          <p className="mx-auto mt-8 hidden max-w-2xl text-base font-light leading-relaxed text-slate-400 sm:block sm:text-lg">
+            If you have something you want to build, I would like to hear about it.
           </p>
         </div>
 
         {/* Contact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="mb-10 grid grid-cols-1 gap-3 sm:mb-16 sm:gap-6 md:grid-cols-3">
           {/* Phone Card */}
-          <div className="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-slate-200/60 hover:border-slate-300/60 transition-all duration-300 hover:shadow-lg overflow-hidden">
-            {/* Gradient accent */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400/70 to-indigo-400/70"></div>
-            
-            <div className="text-center">
-              <div className="relative w-20 h-20 bg-gradient-to-br from-amber-50 to-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500">
-                <div className="text-amber-600">
-                  <FiPhone className="w-8 h-8" />
-                </div>
-                {/* Hover glow */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-amber-400/10 to-indigo-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </div>
-              
-              <span className="text-sm font-medium text-slate-500 uppercase tracking-wider">Direct Call</span>
-              <p className="text-2xl font-semibold text-slate-900 mt-2 group-hover:text-slate-950 transition-colors duration-300">
+          <div className="group flex items-center gap-4 rounded-[3px] border border-slate-800 bg-slate-900 p-4 text-left transition-colors duration-200 hover:border-orange-500/60 sm:flex-col sm:p-8 sm:text-center">
+            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 text-orange-500 sm:mx-auto sm:mb-6 sm:h-16 sm:w-16">
+              <FiPhone className="h-5 w-5 sm:h-7 sm:w-7" />
+            </div>
+
+            <div className="min-w-0 flex-1 sm:flex-none">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                Direct Call
+              </span>
+              <p className="mt-1 text-lg font-semibold text-white sm:mt-2 sm:text-2xl">
                 08058586759
               </p>
-              
-              <a 
-                href="tel:08058586759" 
-                className="group/link inline-flex items-center text-slate-700 hover:text-amber-600 font-medium mt-6 text-sm transition-colors duration-300"
+
+              <a
+                href="tel:08058586759"
+                className="group/link mt-1 inline-flex items-center text-sm font-semibold text-slate-200 transition-colors duration-200 hover:text-orange-400 sm:mt-6 sm:self-center"
               >
-                <span className="relative">
-                  Call Now
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-amber-400 to-indigo-400 group-hover/link:w-full transition-all duration-300"></span>
-                </span>
-                <FiArrowRight className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform duration-300" />
+                Call Now
+                <FiArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1" />
               </a>
             </div>
           </div>
 
           {/* Email Card */}
-          <div className="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-slate-200/60 hover:border-slate-300/60 transition-all duration-300 hover:shadow-lg overflow-hidden">
-            {/* Gradient accent */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-400/70 to-amber-400/70"></div>
-            
-            <div className="text-center">
-              <div className="relative w-20 h-20 bg-gradient-to-br from-indigo-50 to-amber-50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500">
-                <div className="text-indigo-600">
-                  <FiMail className="w-8 h-8" />
-                </div>
-                {/* Hover glow */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-400/10 to-amber-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </div>
-              
-              <span className="text-sm font-medium text-slate-500 uppercase tracking-wider">Email Address</span>
-              <a 
-                href="mailto:njokusamuel2005@gmail.com" 
-                className="text-lg font-semibold text-slate-900 mt-2 group-hover:text-slate-950 transition-colors duration-300 block break-all hover:text-indigo-600"
+          <div className="group flex items-center gap-4 rounded-[3px] border border-slate-800 bg-slate-900 p-4 text-left transition-colors duration-200 hover:border-orange-500/60 sm:flex-col sm:p-8 sm:text-center">
+            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 text-orange-500 sm:mx-auto sm:mb-6 sm:h-16 sm:w-16">
+              <FiMail className="h-5 w-5 sm:h-7 sm:w-7" />
+            </div>
+
+            <div className="min-w-0 flex-1 sm:flex-none">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                Email Address
+              </span>
+              <a
+                href="mailto:njokusamuel2005@gmail.com"
+                className="mt-1 block break-all text-sm font-semibold text-white transition-colors duration-200 hover:text-orange-400 sm:mt-2 sm:text-base"
               >
                 njokusamuel2005@gmail.com
               </a>
-              
-              <a 
-                href="mailto:njokusamuel2005@gmail.com" 
-                className="group/link inline-flex items-center text-slate-700 hover:text-indigo-600 font-medium mt-6 text-sm transition-colors duration-300"
+
+              <a
+                href="mailto:njokusamuel2005@gmail.com"
+                className="group/link mt-1 inline-flex items-center text-sm font-semibold text-slate-200 transition-colors duration-200 hover:text-orange-400 sm:mt-6 sm:self-center"
               >
-                <span className="relative">
-                  Send Email
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-400 to-amber-400 group-hover/link:w-full transition-all duration-300"></span>
-                </span>
-                <FiSend className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform duration-300" />
+                Send Email
+                <FiSend className="ml-2 h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1" />
               </a>
             </div>
           </div>
 
           {/* Location Card */}
-          <div className="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-slate-200/60 hover:border-slate-300/60 transition-all duration-300 hover:shadow-lg overflow-hidden">
-            {/* Gradient accent */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400/70 via-indigo-400/70 to-amber-400/70"></div>
-            
-            <div className="text-center">
-              <div className="relative w-20 h-20 bg-gradient-to-br from-slate-50 to-amber-50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500">
-                <div className="text-slate-600">
-                  <FiMapPin className="w-8 h-8" />
-                </div>
-                {/* Hover glow */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-amber-400/10 to-indigo-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </div>
-              
-              <span className="text-sm font-medium text-slate-500 uppercase tracking-wider">Based In</span>
-              <p className="text-2xl font-semibold text-slate-900 mt-2 group-hover:text-slate-950 transition-colors duration-300">
+          <div className="group flex items-center gap-4 rounded-[3px] border border-slate-800 bg-slate-900 p-4 text-left transition-colors duration-200 hover:border-orange-500/60 sm:flex-col sm:p-8 sm:text-center">
+            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 text-orange-500 sm:mx-auto sm:mb-6 sm:h-16 sm:w-16">
+              <FiMapPin className="h-5 w-5 sm:h-7 sm:w-7" />
+            </div>
+
+            <div className="min-w-0 flex-1 sm:flex-none">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                Based In
+              </span>
+              <p className="mt-1 text-lg font-semibold text-white sm:mt-2 sm:text-xl">
                 Rivers State
               </p>
-              <p className="text-slate-600 mt-1 font-light">Port Harcourt, Nigeria</p>
-              
-              <a 
-                href="https://maps.google.com/?q=Port+Harcourt,Rivers+State" 
-                target="_blank" 
+              <p className="mt-0.5 text-sm font-light text-slate-400 sm:mt-1">
+                Port Harcourt, Nigeria
+              </p>
+
+              <a
+                href="https://maps.google.com/?q=Port+Harcourt,Rivers+State"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="group/link inline-flex items-center text-slate-700 hover:text-slate-900 font-medium mt-6 text-sm transition-colors duration-300"
+                className="group/link mt-1 inline-flex items-center text-sm font-semibold text-slate-200 transition-colors duration-200 hover:text-orange-400 sm:mt-6 sm:self-center"
               >
-                <span className="relative">
-                  View Location
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-amber-400 to-indigo-400 group-hover/link:w-full transition-all duration-300"></span>
-                </span>
-                <FiArrowRight className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform duration-300" />
+                View Location
+                <FiArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* Additional Info Section */}
-        <div className="bg-gradient-to-br from-white/80 to-slate-50/50 backdrop-blur-sm rounded-2xl p-8 lg:p-12 border border-slate-200/60 shadow-sm">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h3 className="text-2xl font-light text-slate-900 mb-4 font-serif">
-                Working <span className="font-semibold">Together</span>
+        {/* Working Together block */}
+        <div className="rounded-[3px] border border-slate-800 bg-slate-900 p-6 sm:p-8 lg:p-12">
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-6 text-center sm:mb-10">
+              <h3 className="text-xl font-semibold text-white sm:text-2xl lg:text-3xl">
+                Working <span className="text-orange-500">Together</span>
               </h3>
-              <div className="w-24 h-0.5 bg-gradient-to-r from-amber-400/50 via-indigo-400/50 to-transparent mx-auto mb-6"></div>
+              <div className="mx-auto mt-4 h-px w-12 bg-orange-500 sm:mt-6 sm:w-16" />
             </div>
-            
-            <div className="grid md:grid-cols-2 gap-8">
+
+            {/* Info cards: tablet and desktop only */}
+            <div className="hidden gap-6 md:grid md:grid-cols-2">
               {/* Availability */}
-              <div className="group p-6 rounded-xl border border-slate-200/50 hover:border-slate-300/60 bg-white/50 hover:bg-white/80 transition-all duration-300">
+              <div className="rounded-[3px] border border-slate-800 bg-slate-950 p-6 transition-colors duration-200 hover:border-orange-500/60">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-amber-50 to-indigo-50 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <FiCalendar className="w-6 h-6 text-amber-600" />
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-900 text-orange-500">
+                    <FiCalendar className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-slate-900 mb-2">Availability</h4>
-                    <p className="text-slate-600 font-light leading-relaxed">
-                      Currently accepting select projects for Q1 2024. Schedule a consultation to discuss timelines and deliverables.
+                    <h4 className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-white">
+                      Availability
+                    </h4>
+                    <p className="text-sm font-light leading-relaxed text-slate-400">
+                      I take on a few projects at a time so each one gets proper
+                      attention. Reach out and we can talk through timing and what you
+                      need.
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* Response Time */}
-              <div className="group p-6 rounded-xl border border-slate-200/50 hover:border-slate-300/60 bg-white/50 hover:bg-white/80 transition-all duration-300">
+              <div className="rounded-[3px] border border-slate-800 bg-slate-950 p-6 transition-colors duration-200 hover:border-orange-500/60">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-indigo-50 to-amber-50 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <FiSend className="w-6 h-6 text-indigo-600" />
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] border border-slate-800 bg-slate-900 text-orange-500">
+                    <FiSend className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-slate-900 mb-2">Response Time</h4>
-                    <p className="text-slate-600 font-light leading-relaxed">
-                      Typically respond within 24 hours during business days. For urgent inquiries, please use the direct phone number.
+                    <h4 className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-white">
+                      Response Time
+                    </h4>
+                    <p className="text-sm font-light leading-relaxed text-slate-400">
+                      I usually reply within a day on weekdays. If it is urgent, just
+                      call the number above instead of waiting on email.
                     </p>
                   </div>
                 </div>
@@ -182,51 +174,57 @@ const Contact = () => {
             </div>
 
             {/* CTA */}
-            <div className="text-center mt-10 pt-8 border-t border-slate-200/60">
-              <p className="text-slate-600 mb-6 font-light max-w-xl mx-auto">
-                Whether you have a project in mind or just want to explore possibilities, I'm here to help bring your ideas to life.
+            <div className="mt-6 text-center sm:mt-10 sm:border-t sm:border-slate-800 sm:pt-8">
+              {/* Paragraph: tablet and desktop only */}
+              <p className="mx-auto mb-6 hidden max-w-xl text-sm font-light leading-relaxed text-slate-400 sm:mb-8 sm:block sm:text-base">
+                If you have a project in mind, or just want to talk an idea through, I am
+                happy to help.
               </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a 
-                  href="mailto:njokusamuel2005@gmail.com" 
-                  className="group relative inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-700 text-white font-medium rounded-xl transition-all duration-300 shadow-sm hover:shadow-md min-w-[200px] overflow-hidden"
+
+              <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+                <a
+                  href="mailto:njokusamuel2005@gmail.com"
+                  className="group inline-flex items-center justify-center rounded-[3px] bg-orange-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-orange-400 active:bg-orange-600 sm:min-w-[200px] sm:px-8 sm:py-4"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <span className="relative z-10 flex items-center">
-                    <FiMail className="w-4 h-4 mr-3" />
-                    Send Message
-                  </span>
+                  <FiMail className="mr-2 h-4 w-4 sm:mr-3" />
+                  Send Message
                 </a>
-                
-                <a 
-                  href="tel:08058586759" 
-                  className="group inline-flex items-center justify-center px-8 py-4 bg-white/80 hover:bg-white text-slate-700 font-medium rounded-xl border border-slate-200/60 hover:border-slate-300 transition-all duration-300 shadow-sm hover:shadow-md min-w-[200px]"
+
+                <a
+                  href="tel:08058586759"
+                  className="group inline-flex items-center justify-center rounded-[3px] border border-slate-800 bg-slate-950 px-6 py-3 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-orange-500/60 hover:text-white sm:min-w-[200px] sm:px-8 sm:py-4"
                 >
-                  <FiPhone className="w-4 h-4 mr-3" />
-                  <span>Call Directly</span>
-                  <span className="ml-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    →
-                  </span>
+                  <FiPhone className="mr-2 h-4 w-4 sm:mr-3" />
+                  Call Directly
                 </a>
               </div>
-              
-              <p className="text-sm text-slate-500 font-light mt-6">
+
+              {/* Bottom note: tablet and desktop only */}
+              <p className="mt-6 hidden text-xs font-light uppercase tracking-[0.18em] text-slate-500 sm:block">
                 Looking forward to hearing about your project
               </p>
             </div>
           </div>
         </div>
 
-        {/* Final Note */}
-        <div className="text-center mt-8">
-          <p className="text-sm text-slate-500 font-light">
-            Connect on <a href="#" className="text-slate-700 hover:text-slate-900 transition-colors">LinkedIn</a> for professional updates
+        {/* Final note */}
+        <div className="mt-6 text-center sm:mt-8">
+          <p className="text-[10px] font-light uppercase tracking-[0.18em] text-slate-500 sm:text-xs">
+            Connect on{' '}
+            <a
+              href="https://www.linkedin.com/in/samuel-njoku-a43153389/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 transition-colors duration-200 hover:text-orange-400"
+            >
+              LinkedIn
+            </a>{' '}
+            for professional updates
           </p>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

@@ -1,229 +1,269 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { HiOutlineMail, HiOutlineLocationMarker } from 'react-icons/hi';
-import { FiArrowRight, FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiGithub,
+  FiLinkedin,
+  FiTwitter,
+  FiX,
+} from 'react-icons/fi';
 import { FaBehance, FaDribbble } from 'react-icons/fa';
 
 const Hero = () => {
+  const [showImage, setShowImage] = useState(false);
+
+  // Lock body scroll + close on ESC when portrait panel is open
+  useEffect(() => {
+    document.body.style.overflow = showImage ? 'hidden' : '';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setShowImage(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [showImage]);
+
   const socialPlatforms = [
-    { 
-      name: 'LinkedIn', 
-      icon: <FiLinkedin className="w-4 h-4" />, 
-      url: 'https://www.linkedin.com/in/samuel-njoku-a43153389/'
-    },
-    { 
-      name: 'GitHub', 
-      icon: <FiGithub className="w-4 h-4" />, 
-      url: 'https://github.com/flameztech01'
-    },
-    { 
-      name: 'Dribbble', 
-      icon: <FaDribbble className="w-4 h-4" />, 
-      url: 'https://dribbble.com/samuel-njoku'
-    },
-    { 
-      name: 'Behance', 
-      icon: <FaBehance className="w-4 h-4" />, 
-      url: 'https://www.behance.net/samuelnjoku3'
-    },
-    { 
-      name: 'Twitter', 
-      icon: <FiTwitter className="w-4 h-4" />, 
-      url: 'https://x.com/flameztech01'
-    },
+    { name: 'LinkedIn', icon: <FiLinkedin className="h-4 w-4" />, url: 'https://www.linkedin.com/in/samuel-njoku-a43153389/' },
+    { name: 'GitHub', icon: <FiGithub className="h-4 w-4" />, url: 'https://github.com/flameztech01' },
+    { name: 'Dribbble', icon: <FaDribbble className="h-4 w-4" />, url: 'https://dribbble.com/samuel-njoku' },
+    { name: 'Behance', icon: <FaBehance className="h-4 w-4" />, url: 'https://www.behance.net/samuelnjoku3' },
+    { name: 'Twitter', icon: <FiTwitter className="h-4 w-4" />, url: 'https://x.com/flameztech01' },
   ];
 
-  const skills = [
-    { name: 'MERN Stack' },
-    { name: 'UI/UX Design' },
-    { name: 'Graphic Design' },
-  ];
+  const skills = [{ name: 'MERN Stack' }, { name: 'UI/UX Design' }, { name: 'Graphic Design' }];
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50/70 flex items-center py-12 lg:py-20 relative overflow-hidden">
-      {/* Subtle background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-1/4 left-10 w-64 h-64 rounded-full bg-amber-200 blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-10 w-72 h-72 rounded-full bg-indigo-200 blur-3xl"></div>
+    <section className="relative min-h-screen w-full overflow-hidden bg-slate-950 text-white">
+      {/* ---------- Background image + black overlay ---------- */}
+      <div className="absolute inset-0">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2070&auto=format&fit=crop')",
+          }}
+        />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/55 to-transparent" />
+        <div className="absolute -bottom-40 -left-40 h-[30rem] w-[30rem] rounded-full bg-orange-500/10 blur-[120px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full relative z-10">
-        {/* Main Content */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 min-h-[85vh] lg:min-h-[75vh]">
-          
-          {/* Left Content */}
-          <div className="flex-1 lg:order-1">
-            <div className="space-y-8 max-w-2xl">
-              {/* Professional badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100/80 backdrop-blur-sm rounded-full border border-slate-200/50">
-                <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></div>
-                <span className="text-xs font-medium text-slate-600 tracking-wide">
-                  Available for select projects
-                </span>
-              </div>
-              
-              {/* Name with elegant typography */}
-              <div>
-                <h1 className="text-5xl lg:text-7xl font-light text-slate-900 leading-none">
-                  <span className="block font-serif italic text-slate-700">Njoku</span>
-                  <span className="block mt-2 font-semibold tracking-tight text-slate-900">Samuel</span>
-                </h1>
-                
-                {/* Title with decorative underline */}
-                <div className="mt-6">
-                  <p className="text-lg lg:text-xl text-slate-600 font-light">
-                    Full Stack Developer & Digital Creative
-                  </p>
-                  <div className="w-16 h-0.5 bg-gradient-to-r from-amber-400 to-indigo-400 mt-3"></div>
-                </div>
-              </div>
-              
-              {/* Description */}
-              <p className="text-base lg:text-lg text-slate-600 leading-relaxed font-light max-w-xl">
-                I craft digital experiences that seamlessly blend technical precision with 
-                creative vision. Through thoughtful development, intuitive design, and 
-                strategic storytelling, I bring ideas to life in the digital space.
-              </p>
-              
-              {/* Skills as elegant tags */}
-              <div className="flex flex-wrap gap-2 pt-2">
-                {skills.map((skill, index) => (
-                  <div 
-                    key={index}
-                    className="relative group"
-                  >
-                    <span className="px-3 py-1.5 text-sm font-medium text-slate-700 bg-white/50 backdrop-blur-sm rounded-lg border border-slate-200/60 hover:border-slate-300 transition-all duration-300 hover:shadow-sm">
-                      {skill.name}
-                    </span>
-                    <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-amber-400/20 to-indigo-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                  </div>
-                ))}
-              </div>
-              
-              {/* Action buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                <a 
-                  href="#contact" 
-                  className="group inline-flex items-center justify-center px-7 py-3.5 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-700 text-white font-medium rounded-xl transition-all duration-300 shadow-sm hover:shadow-md text-sm relative overflow-hidden"
-                  aria-label="Initiate a project collaboration"
-                >
-                  <span className="relative z-10 flex items-center">
-                    Start a Project
-                    <FiArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </a>
-                <a 
-                  href="#work" 
-                  className="group inline-flex items-center justify-center px-7 py-3.5 bg-white/80 backdrop-blur-sm hover:bg-white text-slate-700 font-medium rounded-xl border border-slate-200/60 hover:border-slate-300 transition-all duration-300 shadow-sm hover:shadow-md text-sm"
-                  aria-label="View professional portfolio"
-                >
-                  <span>View Portfolio</span>
-                  <div className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    →
-                  </div>
-                </a>
-              </div>
-            </div>
+      {/* Thin top hairline accent */}
+      <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent" />
+
+      {/* ---------- Foreground content ---------- */}
+      {/*
+        KEY MOBILE BEHAVIOUR:
+        - `justify-between` + a compact bottom block = content sits at the
+          bottom of the screen on mobile (like a bottom-left anchored hero).
+        - Everything heavy (long intro, skill chips, email, location) is
+          hidden below `sm`, so only name + one line + socials + CTAs remain.
+      */}
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-between px-5 pb-6 pt-24 sm:px-8 sm:pb-14 lg:px-10 lg:pt-32">
+        {/* Top row: location tag (desktop) + portrait trigger (mobile) */}
+        <div className="flex items-start justify-end gap-4">
+          <div className="hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-slate-400 lg:flex">
+            <span className="h-2 w-2 bg-orange-500" />
+            Rivers · Nigeria · WAT
           </div>
 
-          {/* Profile Image with elegant frame */}
-          <div className="flex-1 flex justify-center lg:justify-end lg:order-2">
-            <div className="relative">
-              {/* Main image container */}
-              <div className="relative w-72 h-72 lg:w-80 lg:h-80">
-                {/* Decorative border */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-amber-400/20 via-transparent to-indigo-400/20 rounded-3xl blur-xl"></div>
-                
-                {/* Image with elegant shadow */}
-                <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
-                  <img 
-                    src="/me.png" 
-                    alt="Njoku Samuel - Full Stack Developer and Digital Creative" 
-                    className="w-full h-full object-cover transform transition-transform duration-700 hover:scale-105"
-                    loading="eager"
-                  />
-                  {/* Overlay gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/10 to-transparent"></div>
-                </div>
-                
-                {/* Experience badge */}
-                <div className="absolute -bottom-4 -right-4 bg-white/90 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-slate-100">
-                  <div className="text-center">
-                    <div className="text-xl font-bold bg-gradient-to-r from-amber-600 to-indigo-600 bg-clip-text text-transparent">4+</div>
-                    <div className="text-xs text-slate-500 font-medium mt-1">Years Experience</div>
-                  </div>
-                </div>
-                
-                {/* Top left accent */}
-                <div className="absolute -top-3 -left-3 w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-300 rounded-xl rotate-12 opacity-80"></div>
-              </div>
-            </div>
-          </div>
+          {/* Mobile-only portrait trigger, kept out of the bottom stack */}
+          <button
+            type="button"
+            onClick={() => setShowImage(true)}
+            aria-label="View portrait"
+            className="inline-flex items-center gap-1.5 rounded-[3px] border border-slate-700/80 bg-black/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-200 backdrop-blur-sm transition-colors hover:border-orange-500 hover:text-orange-400 lg:hidden"
+          >
+            Portrait
+            <FiArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
 
-        {/* Social Links & Contact - Elegant footer */}
-        <div className="mt-16 lg:mt-20">
-          <div className="max-w-3xl mx-auto">
-            {/* Social links as minimal icons */}
-            <div className="flex justify-center gap-1">
-              {socialPlatforms.map((platform) => (
-                <a
-                  key={platform.name}
-                  href={platform.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group p-3 rounded-xl hover:bg-white/80 backdrop-blur-sm transition-all duration-300 hover:shadow-sm border border-transparent hover:border-slate-200/60"
-                  aria-label={`Connect on ${platform.name}`}
-                  title={platform.name}
+        {/* Bottom content */}
+        <div className="flex items-end justify-between gap-10">
+          {/* Left text block — flex column so we can reorder on mobile */}
+          <div className="flex w-full max-w-2xl flex-col">
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-orange-500 sm:mb-4 sm:text-xs">
+              Full Stack Developer &amp; Digital Creative
+            </p>
+
+            <h1 className="text-[2.75rem] font-semibold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+              Njoku Samuel
+            </h1>
+
+            <div className="mt-5 h-px w-14 bg-orange-500 sm:mt-6 sm:w-16" />
+
+            {/* Long intro — tablet/desktop only */}
+            <p className="mt-6 hidden max-w-xl text-sm font-light leading-relaxed text-slate-300 sm:block sm:text-base lg:text-lg">
+              I build websites and digital products that look good, work well, and solve
+              real problems. I enjoy combining creativity and technology to turn ideas
+              into something people can actually use and connect with.
+            </p>
+
+            {/* Short intro — mobile only, one tight line */}
+            <p className="mt-4 max-w-[18rem] text-[13px] font-light leading-relaxed text-slate-300 sm:hidden">
+              I build fast, clean websites and digital products that solve real problems.
+            </p>
+
+            {/* Skills — hidden on mobile to keep the bottom clean */}
+            <div className="mt-6 hidden flex-wrap gap-2 sm:flex">
+              {skills.map((skill) => (
+                <span
+                  key={skill.name}
+                  className="rounded-[3px] border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300 backdrop-blur-sm sm:text-xs"
                 >
-                  <div className="text-slate-600 group-hover:text-slate-900 transition-colors duration-300 relative">
-                    {platform.icon}
-                    <div className="absolute inset-0 scale-150 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="absolute inset-0 bg-gradient-to-r from-amber-400/10 to-indigo-400/10 rounded-full blur-sm"></div>
-                    </div>
-                  </div>
-                </a>
+                  {skill.name}
+                </span>
               ))}
             </div>
-            
-            {/* Contact Information with subtle divider */}
-            <div className="mt-8">
-              <div className="flex items-center justify-center">
-                <div className="flex-grow h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
-                <div className="mx-4">
-                  <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-slate-500">
-                    <div className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/50 backdrop-blur-sm transition-all duration-300 group">
-                      <HiOutlineMail className="w-4 h-4" />
-                      <a 
-                        href="mailto:hello@njsamuel.com" 
-                        className="hover:text-slate-900 transition-colors duration-300"
-                      >
-                        njokusamuel2005@gmail.com
-                      </a>
-                    </div>
-                    <div className="hidden sm:block w-px h-4 bg-slate-200"></div>
-                    <div className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/50 backdrop-blur-sm transition-all duration-300">
-                      <HiOutlineLocationMarker className="w-4 h-4" />
-                      <span>Rivers, Nigeria</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-grow h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+
+            {/*
+              Socials: order-7 on mobile (above the CTAs),
+              order-8 from `sm` up (below the CTAs, as before).
+            */}
+            <div className="order-7 mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 sm:order-8 sm:mt-8">
+              <div className="flex items-center gap-1">
+                {socialPlatforms.map((platform) => (
+                  <a
+                    key={platform.name}
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Connect on ${platform.name}`}
+                    title={platform.name}
+                    className="rounded-[3px] border border-transparent p-2 text-slate-400 transition-colors duration-200 hover:border-slate-700 hover:bg-slate-900/70 hover:text-orange-400"
+                  >
+                    {platform.icon}
+                  </a>
+                ))}
               </div>
+
+              <span className="hidden h-4 w-px bg-slate-800 sm:block" />
+
+              {/* Email + location hidden on mobile (less text) */}
+              <a
+                href="mailto:njokusamuel2005@gmail.com"
+                className="hidden items-center gap-2 text-xs text-slate-400 transition-colors hover:text-orange-400 sm:inline-flex sm:text-sm"
+              >
+                <HiOutlineMail className="h-4 w-4" />
+                njokusamuel2005@gmail.com
+              </a>
+
+              <span className="hidden h-4 w-px bg-slate-800 lg:block" />
+
+              <span className="hidden items-center gap-2 text-xs text-slate-400 sm:inline-flex sm:text-sm">
+                <HiOutlineLocationMarker className="h-4 w-4" />
+                Rivers, Nigeria
+              </span>
             </div>
 
-            {/* Subtle scroll indicator */}
-            <div className="mt-12 flex justify-center">
-              <div className="flex flex-col items-center gap-2">
-                <span className="text-xs text-slate-400 tracking-widest font-medium">EXPLORE</span>
-                <div className="w-px h-8 bg-gradient-to-b from-amber-400/50 to-indigo-400/50"></div>
-              </div>
+            {/*
+              CTAs: order-8 on mobile (pushed to the very bottom),
+              order-7 from `sm` up (back above the socials).
+            */}
+            <div className="order-8 mt-6 flex flex-col gap-3 sm:order-7 sm:mt-8 sm:flex-row">
+              <a
+                href="#contact"
+                className="group inline-flex items-center justify-center gap-2 rounded-[3px] bg-orange-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-orange-400 active:bg-orange-600 sm:py-3"
+              >
+                Start a Project
+                <FiArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+              <a
+                href="#work"
+                className="group inline-flex items-center justify-center gap-2 rounded-[3px] border border-slate-700 bg-black/40 px-6 py-3.5 text-sm font-medium text-slate-200 backdrop-blur-sm transition-colors duration-200 hover:border-orange-500/60 hover:text-white sm:py-3"
+              >
+                View Portfolio
+                <FiArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
             </div>
+          </div>
+
+          {/* Desktop portrait button */}
+          <div className="hidden shrink-0 lg:block">
+            <button
+              type="button"
+              onClick={() => setShowImage(true)}
+              aria-label="View portrait"
+              className="group flex items-center gap-4 rounded-[3px] border border-slate-700 bg-black/50 p-4 backdrop-blur-sm transition-colors duration-200 hover:border-orange-500"
+            >
+              <div className="text-right">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 transition-colors group-hover:text-orange-400">
+                  View
+                </div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-200">
+                  Portrait
+                </div>
+              </div>
+              <span className="flex h-12 w-12 items-center justify-center rounded-[3px] bg-orange-500 text-slate-950 transition-transform duration-300 group-hover:translate-x-1">
+                <FiArrowRight className="h-5 w-5" />
+              </span>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* ---------- Portrait reveal backdrop ---------- */}
+      <div
+        onClick={() => setShowImage(false)}
+        className={`fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm transition-opacity duration-500 ${
+          showImage ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        aria-hidden="true"
+      />
+
+      {/* ---------- Portrait reveal panel ---------- */}
+      <aside
+        className={`fixed right-0 top-0 z-[70] h-full w-full max-w-md border-l border-slate-800 bg-slate-900 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          showImage ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        aria-hidden={!showImage}
+      >
+        <div className="relative h-full w-full">
+          <img
+            src="/me.png"
+            alt="Njoku Samuel — Full Stack Developer and Digital Creative"
+            className="h-full w-full object-cover"
+            loading="eager"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40" />
+
+          <div className="absolute left-0 right-0 top-0 flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-300">
+              Njoku Samuel
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowImage(false)}
+              aria-label="Close portrait"
+              className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-slate-700 bg-black/60 text-slate-200 transition-colors hover:border-orange-500 hover:text-orange-400"
+            >
+              <FiX className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="absolute bottom-0 left-0 right-0 p-6">
+            <div className="h-px w-12 bg-orange-500" />
+            <p className="mt-4 text-2xl font-semibold text-white">Njoku Samuel</p>
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">
+              Full Stack Developer · Digital Creative
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      {/* Global smooth scroll */}
+      <style>{`
+        html { scroll-behavior: smooth; }
+      `}</style>
     </section>
-  )
-}
+  );
+};
 
 export default Hero;
